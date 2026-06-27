@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GhostBlaze Settings - Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "on-primary-fixed-variant": "#5516be",
+                        "outline-variant": "#494454",
+                        "on-primary": "#3c0091",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-tint": "#d0bcff",
+                        "primary-fixed-dim": "#d0bcff",
+                        "primary": "#d0bcff",
+                        "on-tertiary": "#003640",
+                        "surface-container": "#201f1f",
+                        "inverse-primary": "#6d3bd7",
+                        "on-tertiary-fixed": "#001f26",
+                        "primary-container": "#a078ff",
+                        "inverse-surface": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "outline": "#958ea0",
+                        "surface-variant": "#353534",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary-container": "#340080",
+                        "background": "#131313",
+                        "surface": "#131313",
+                        "secondary": "#ffb690",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-secondary": "#552100",
+                        "on-secondary-container": "#4a1c00",
+                        "primary-fixed": "#e9ddff",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#002f38",
+                        "tertiary": "#4cd7f6",
+                        "secondary-container": "#ec6a06",
+                        "on-secondary-fixed": "#341100",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#009eb9",
+                        "error-container": "#93000a",
+                        "surface-bright": "#3a3939",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffdbca",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-fixed": "#acedff",
+                        "on-primary-fixed": "#23005c",
+                        "ghost-purple": "#8B5CF6",
+                        "blaze-orange": "#F97316"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "sidebar-width": "280px",
+                        "md": "16px",
+                        "max-content-width": "900px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-xs": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "code-sm": ["JetBrains Mono", "monospace"],
+                        "headline-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-xs": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(15, 15, 16, 0.7);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-glow-active {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Modal specific styles */
+        #settingsModal {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Input overrides for cyber-minimalism */
+        input[type="text"], input[type="password"] {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #e5e2e1;
+            transition: all 0.2s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.05);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+        
+        /* Switch/Toggle */
+        .cyber-switch {
+            appearance: none;
+            width: 40px;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 0.25rem;
+            position: relative;
+            outline: none;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        .cyber-switch::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #e5e2e1;
+            border-radius: 0.125rem;
+            top: 1px;
+            left: 1px;
+            transition: all 0.3s;
+        }
+        .cyber-switch:checked {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8B5CF6;
+        }
+        .cyber-switch:checked::before {
+            left: 21px;
+            background: #8B5CF6;
+            box-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen w-screen overflow-hidden flex items-center justify-center p-lg relative">
+<!-- Ambient Background Glow -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-ghost-purple/5 blur-[120px]"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px]"></div>
+</div>
+<!-- Main Settings Modal (#settingsModal) -->
+<div class="relative z-10 w-full max-w-[1200px] h-[870px] glass-panel rounded-xl shadow-2xl flex overflow-hidden" id="settingsModal">
+<!-- SideNavBar (Adapted for Modal Context) -->
+<nav class="w-[240px] h-full flex flex-col p-md border-r border-outline-variant/10 bg-surface-dim/50 shrink-0">
+<div class="mb-xl px-sm pt-sm flex justify-between items-center">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Settings</h2>
+<p class="font-label-xs text-label-xs text-outline uppercase tracking-widest mt-1">Command Center</p>
+</div>
+<button aria-label="Close Settings" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-outline hover:text-on-surface" onclick="closeSettingsView()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-sm overflow-y-auto custom-scrollbar pr-sm">
+<!-- Tab: Activity (Inactive) -->
+<button class="w-full flex items-center gap-md px-md py-3 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95 group relative" onclick="switchTab('activity')">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">history</span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest">Activity</span>
+</button>
+<!-- Tab: Profile (Active) -->
+<button class="w-full flex items-center gap-md px-md py-3 rounded-lg text-left bg-ghost-purple/10 text-ghost-purple border-l-2 border-ghost-purple cursor-pointer active:scale-95 transition-colors duration-200 relative" onclick="switchTab('profile')">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-blaze-orange"></div>
+<span class="material-symbols-outlined text-[20px] ml-4">person</span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest font-bold">Profile</span>
+</button>
+<!-- Tab: Theme (Inactive) -->
+<button class="w-full flex items-center gap-md px-md py-3 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95 group" onclick="switchTab('theme')">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">palette</span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest">Theme</span>
+</button>
+<!-- Tab: Vault (Inactive) -->
+<button class="w-full flex items-center gap-md px-md py-3 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95 group" onclick="switchTab('vault')">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">lock</span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest">Vault</span>
+</button>
+<!-- Tab: General (Inactive) -->
+<button class="w-full flex items-center gap-md px-md py-3 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95 group" onclick="switchTab('general')">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">settings</span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest">General</span>
+</button>
+</div>
+<div class="mt-auto pt-lg border-t border-outline-variant/10">
+<div class="flex items-center gap-md px-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="GhostBlaze AI Logo" class="w-full h-full object-cover" data-alt="A stylized, high-tech abstract avatar showing a glowing neon purple geometric core surrounded by dark obsidian shards, representing a powerful AI user profile in a futuristic interface. High contrast, sharp edges, digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBfm2br1QhusPETPya_8wVjOgkQABt8i8L5IoCrpu_9IeLJtxkCu0bo2PfZljaat_aiQHSEUxDpniAd2_fUQdoMHNYDxLsWA2XN2voRP5WwWVW25CUCmFWewX8ng5AJYvUC6yYQWvuUoasGbDQXfW_rR_ZTtLpp8QLiaGTBy0njDlsRFkB2K0BqUFbJTrS8Ysmu2aqx6YywrbE9_pQ_jrYtP3gAxdldThEoAm2DHnw5QX73NWo_TKsjxCwaHoLEV5MHvyvIvphYAnc"/>
+</div>
+<div>
+<div class="font-label-xs text-label-xs font-bold text-on-surface">Admin User</div>
+<div class="font-code-sm text-[10px] text-outline mt-0.5">GhostBlaze v1.0.4</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#0A0A0A]/50 relative">
+<!-- Section: Profile (Active by Default based on prompt intent priority) -->
+<section class="p-xl max-w-[800px] mx-auto w-full min-h-full flex flex-col" id="section-profile">
+<div class="mb-xl border-b border-outline-variant/10 pb-lg">
+<h1 class="font-display-lg text-[32px] leading-tight font-bold text-on-surface">Identity Configuration</h1>
+<p class="font-body-md text-on-surface-variant mt-2">Manage your core system persona and operational objectives.</p>
+</div>
+<div class="space-y-xl flex-1">
+<!-- Avatar Upload -->
+<div class="flex items-start gap-lg">
+<div class="w-24 h-24 rounded-xl bg-surface-container-high glass-border flex items-center justify-center relative group cursor-pointer overflow-hidden">
+<img alt="Current Avatar" class="w-full h-full object-cover" data-alt="A highly detailed, futuristic user portrait avatar with a dark cyber-minimalist aesthetic. The face is partially obscured by sleek, glowing purple augmented reality glasses. Deep black background, subtle neon rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgGeUUf7icqLvuuyy55h936GYxMjXeCssNvkF3vzZy7xgUxxOdEozq13BU9XuYc5BT5M07ivq869U4sT2hPZixPaSLKHn4DDrXE8UkKIpHb0eXsV9u_vR6wY7GtUX0Nlg_QRIVM4TDmQPZeZ-p37NKYoiypTVwJBDhOThHmPCIuuiZaIym8zaikC4Sd4gd8EvZSRAQ2X5xkg4CneV4o2Nv7O4UxSLxYw8XBtjvKynWYFLEfLgg4CBwvbnPczf3E7HXhcI2y7RZRxcW"/>
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<div class="pt-2">
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface font-bold mb-1">System Avatar</h3>
+<p class="font-code-sm text-[12px] text-outline mb-3 max-w-sm">Recommended format: PNG or WebP. 512x512 minimum resolution. Transparency supported.</p>
+<button class="px-4 py-2 rounded-lg border border-outline-variant/30 text-on-surface font-label-xs text-label-xs uppercase tracking-wider hover:bg-surface-container-high transition-colors">Upload New</button>
+</div>
+</div>
+<div class="h-[1px] w-full bg-outline-variant/10"></div>
+<!-- Input Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-2">
+<label class="font-label-xs text-label-xs uppercase tracking-widest text-outline" for="profileName">Designation (Name)</label>
+<input class="w-full px-4 py-3 rounded-lg font-code-sm text-code-sm" id="profileName" placeholder="Enter name..." type="text" value="Commander Ghost"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-xs text-label-xs uppercase tracking-widest text-outline" for="profileProfession">Primary Role (Profession)</label>
+<input class="w-full px-4 py-3 rounded-lg font-code-sm text-code-sm" id="profileProfession" placeholder="Enter profession..." type="text" value="Systems Architect"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-xs text-label-xs uppercase tracking-widest text-outline" for="profileGoal">Operational Directive (Goal)</label>
+<textarea class="w-full px-4 py-3 rounded-lg font-code-sm text-code-sm bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] text-on-surface focus:outline-none focus:border-ghost-purple focus:bg-[rgba(139,92,246,0.05)] transition-all resize-none custom-scrollbar" id="profileGoal" placeholder="Define primary system objective..." rows="4">Optimize neural pathways for maximum efficiency and conceptual synthesis.</textarea>
+</div>
+</div>
+<div class="mt-auto pt-xl border-t border-outline-variant/10 flex justify-end gap-md">
+<button class="px-6 py-3 rounded-lg border border-outline-variant/20 text-on-surface font-label-xs text-label-xs uppercase tracking-widest hover:bg-surface-container-high transition-colors">Revert</button>
+<button class="px-6 py-3 rounded-lg bg-ghost-purple text-white font-label-xs text-label-xs uppercase tracking-widest hover:bg-inverse-primary transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)] font-bold">Deploy Changes</button>
+</div>
+</section>
+<!-- Hidden Sections (Structure only as requested by prompt to include IDs) -->
+<section class="hidden p-xl max-w-[800px] mx-auto w-full" id="section-activity">
+<!-- Activity content would go here -->
+<div class="grid grid-cols-2 gap-md mb-lg" id="dashboardStats">
+<div class="glass-panel p-md rounded-lg">Total Messages: 10,234</div>
+<div class="glass-panel p-md rounded-lg">Hours Saved: 342</div>
+</div>
+<div class="glass-panel rounded-lg p-md" id="recycleBinList">Recycle Bin List</div>
+</section>
+<section class="hidden p-xl max-w-[800px] mx-auto w-full" id="section-theme">
+<!-- Theme content would go here -->
+<h2 class="font-headline-md mb-md">Theme Settings</h2>
+<div class="flex items-center gap-4">
+<span class="font-label-xs uppercase text-outline">Dark Mode Forced</span>
+<input checked="" class="cyber-switch" disabled="" type="checkbox"/>
+</div>
+</section>
+<section class="hidden p-xl max-w-[800px] mx-auto w-full" id="section-vault">
+<!-- Vault content would go here -->
+<h2 class="font-headline-md mb-md">Secure Vault</h2>
+<div class="mb-lg glass-panel p-md rounded-lg h-32" id="vaultList">Vault Items...</div>
+<div class="space-y-md">
+<input class="w-full px-4 py-2 rounded" id="vaultNewService" placeholder="Service" type="text"/>
+<input class="w-full px-4 py-2 rounded" id="vaultNewUser" placeholder="Username" type="text"/>
+<input class="w-full px-4 py-2 rounded" id="vaultNewPass" placeholder="Password" type="password"/>
+<button class="px-4 py-2 bg-ghost-purple rounded font-label-xs text-white uppercase" onclick="saveVaultItem()">Save</button>
+</div>
+</section>
+<section class="hidden p-xl max-w-[800px] mx-auto w-full" id="section-general">
+<!-- General content would go here -->
+<h2 class="font-headline-md mb-md">General Parameters</h2>
+<div class="glass-panel p-md rounded-lg min-h-[200px]" id="dynamic-skills-container">Skills container...</div>
+</section>
+</main>
+</div>
+<script>
+        // Minimal script to satisfy functional requirements
+        function closeSettingsView() {
+            const modal = document.getElementById('settingsModal');
+            modal.style.opacity = '0';
+            modal.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                console.log('Close Settings Triggered');
+                // Normally would hide or remove the modal here
+                // modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function saveVaultItem() {
+            console.log('Vault Item Saved');
+        }
+
+        // Tab switching logic (for demonstration, not strictly required by prompt but good for UI completeness)
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = ['section-activity', 'section-profile', 'section-theme', 'section-vault', 'section-general'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.classList.add('hidden');
+            });
+            
+            // Show selected
+            const selected = document.getElementById('section-' + tabId);
+            if(selected) {
+                selected.classList.remove('hidden');
+                // Trigger a small animation
+                selected.style.opacity = '0';
+                selected.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    selected.style.transition = 'all 0.3s ease-out';
+                    selected.style.opacity = '1';
+                    selected.style.transform = 'translateY(0)';
+                }, 10);
+            }
+            
+            // Note: Tab visual state update omitted for brevity in this single-file output, 
+            // relying on the static HTML for the requested 'Profile' active state.
+        }
+    </script>
+</body></html>

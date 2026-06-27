@@ -1,0 +1,28 @@
+﻿# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.class
+
+# PyInstaller folders
+build/
+dist/
+*.spec
+
+# Models and large data
+llm/models/*.gguf
+llm/models/*.bin
+memory/chroma_db/
+memory/history.json
+
+# IDEs and environments
+.vscode/
+.idea/
+.venv/
+env/
+venv/
+ENV/
+
+# Configuration and user files
+config.json
+user_prefs.json
+.agents/

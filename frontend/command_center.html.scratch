@@ -1,0 +1,587 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GhostBlaze | Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-panel {
+            background: rgba(15, 15, 16, 0.7);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 10px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.3);
+        }
+        .neon-glow-purple {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+        }
+        .active-tab-dot::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #ec6a06;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        @keyframes pulse-stealth {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .animate-pulse-stealth {
+            animation: pulse-stealth 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#3a3939",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#acedff",
+                        "background": "#131313",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#340080",
+                        "on-tertiary-fixed": "#001f26",
+                        "surface-tint": "#d0bcff",
+                        "outline": "#958ea0",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "on-secondary": "#552100",
+                        "secondary-container": "#ec6a06",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#3c0091",
+                        "secondary": "#ffb690",
+                        "on-background": "#e5e2e1",
+                        "inverse-primary": "#6d3bd7",
+                        "secondary-fixed-dim": "#ffb690",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#a078ff",
+                        "on-primary-fixed-variant": "#5516be",
+                        "error-container": "#93000a",
+                        "tertiary": "#4cd7f6",
+                        "on-tertiary": "#003640",
+                        "outline-variant": "#494454",
+                        "on-secondary-container": "#4a1c00",
+                        "on-tertiary-container": "#002f38",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#e9ddff",
+                        "tertiary-container": "#009eb9",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-variant": "#353534",
+                        "primary": "#d0bcff",
+                        "on-secondary-fixed": "#341100",
+                        "on-primary-fixed": "#23005c",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#cbc3d7",
+                        "primary-fixed-dim": "#d0bcff",
+                        "secondary-fixed": "#ffdbca",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "sidebar-width": "280px",
+                        "xl": "48px",
+                        "max-content-width": "900px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-xs": ["JetBrains Mono"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-xs": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 bg-surface-dim border-r border-outline-variant/10 flex flex-col p-md z-30">
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface mb-xs">GhostBlaze</h1>
+<p class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant">v1.0.4 - Command Center</p>
+</div>
+<button class="w-full py-sm px-md mb-lg bg-primary text-on-primary-container font-semibold rounded-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all" onclick="startNewChat()">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            New Chat
+        </button>
+<nav class="flex-1 overflow-y-auto chat-scroll space-y-lg pr-xs">
+<!-- Pinned -->
+<div>
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-sm px-sm">Pinned Nodes</h3>
+<div class="space-y-1" id="pinnedList">
+<div class="group flex items-center gap-3 p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">push_pin</span>
+<span class="truncate text-sm">System Architecting</span>
+</div>
+<div class="group flex items-center gap-3 p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">push_pin</span>
+<span class="truncate text-sm">Neural Network Research</span>
+</div>
+</div>
+</div>
+<!-- History -->
+<div>
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-sm px-sm">History Log</h3>
+<div class="space-y-1" id="historyList">
+<div class="group flex items-center gap-3 p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate text-sm">Tailwind Debugging Session</span>
+</div>
+<div class="group flex items-center gap-3 p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate text-sm">Project Phoenix Refactor</span>
+</div>
+</div>
+</div>
+</nav>
+<footer class="pt-md border-t border-outline-variant/10 flex flex-col gap-1">
+<button class="flex items-center gap-3 p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="switchSettingsTab('section-general')">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm">Settings</span>
+</button>
+<button class="flex items-center gap-3 p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="switchSettingsTab('section-profile')">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="text-sm">Account</span>
+</button>
+</footer>
+</aside>
+<!-- Main Content -->
+<main class="ml-[280px] h-screen relative flex flex-col items-center">
+<!-- Header -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] bg-surface-dim/80 backdrop-blur-xl flex justify-between items-center h-16 px-lg z-20">
+<div class="flex gap-lg">
+<a class="font-label-xs text-label-xs uppercase tracking-widest text-primary font-bold border-b-2 border-primary pb-1" href="#">Models</a>
+<a class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-all" href="#">Plugins</a>
+<a class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-all" href="#" onclick="switchSettingsTab('section-vault')">Vault</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-secondary-container text-on-secondary-container px-md py-1 rounded-full text-[12px] font-bold uppercase tracking-wider hover:brightness-110">Upgrade</button>
+<div class="flex gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors">help</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A futuristic professional portrait of a tech-savvy user in a dimly lit, cyber-minimalist setting. The user is wearing sleek obsidian-colored techwear with soft violet light reflecting off their features. Behind them, a grid-like digital display shows blurred lines of code in shades of electric purple and deep charcoal, matching a high-end AI interface aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiKPdZyYuHlrW__pXLa-tEFpPEAGxU6-k7GSYs5bIAtS9d234bxz9ddEA6K_MAtaHEN_-w4ekubR89IqRZVrZfLwgnq1nItVDiKP04c8q3mtFpQojEtthAms_w6YoFKeIGs___r6GGkT2e5AS9MzjoAi3CTpyFZvCbVRCtnUbfwC_M6PK40e33snSoetnKs6iILdM91XJyG8ZLukaiI9fZvPYnGhzbAHeJewmtY8liBFKNF4N7nCkDqX4poqRMr6W8LVhk_lPh3Dkx">
+</div>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 w-full max-w-max-content-width pt-20 pb-40 px-lg overflow-y-auto chat-scroll flex flex-col gap-md" id="chatArea">
+<div class="flex flex-col gap-lg" id="messagesContainer">
+<!-- AI Message -->
+<div class="flex flex-col gap-2 max-w-[85%]">
+<div class="glass-panel p-md rounded-lg border-l-2 border-primary">
+<p class="text-on-surface leading-relaxed">System initialized. GhostBlaze v1.0.4 at your service. How can we optimize your workflow today?</p>
+</div>
+<div class="flex items-center gap-3 px-1 opacity-0 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px] cursor-pointer text-outline hover:text-primary">content_copy</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer text-outline hover:text-primary">refresh</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-2 max-w-[85%] self-end">
+<div class="p-md rounded-lg border-r-2 border-outline-variant/40 bg-surface-container-high/30">
+<p class="text-on-surface-variant leading-relaxed">Analyze the current repository structure and suggest improvements for the microservices architecture.</p>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="hidden flex items-center gap-2 px-1 text-primary animate-pulse-stealth" id="typingIndicator"><div class="flex items-center space-x-1.5 px-4 py-2 bg-surface-container-low/50 rounded-full border border-outline-variant/10 backdrop-blur-sm">
+    <div class="flex items-center space-x-1 mr-2">
+        <div class="w-1 h-4 bg-primary rounded-full animate-pulse" style="animation-delay: 0s"></div>
+        <div class="w-1 h-4 bg-primary rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+        <div class="w-1 h-4 bg-primary rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+    </div>
+    <span class="text-[11px] font-bold uppercase tracking-widest text-primary">Ghost is thinking...</span>
+</div></div>
+</div>
+</div>
+<!-- Input Bar -->
+<div class="fixed bottom-lg left-[280px] right-0 flex justify-center px-lg z-20">
+<div class="w-full max-w-[800px] glass-panel rounded-xl p-3 flex flex-col gap-2 neon-glow-purple">
+<!-- Attachment Pill -->
+<div class="hidden flex items-center gap-2 bg-surface-container-high px-sm py-1 rounded w-fit border border-outline-variant/10" id="attachmentPill">
+<span class="material-symbols-outlined text-[14px]">attach_file</span>
+<span class="text-[11px] truncate max-w-[120px]">blueprint.pdf</span>
+<button class="material-symbols-outlined text-[14px] hover:text-error transition-colors" onclick="this.parentElement.classList.add('hidden')">close</button>
+</div>
+<div class="flex items-end gap-3">
+<div class="relative group">
+<button class="p-2 rounded-lg text-outline-variant hover:bg-surface-container-high transition-colors" onclick="togglePlusMenu()">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<!-- Plus Menu -->
+<div class="hidden absolute bottom-full left-0 mb-4 w-48 glass-panel rounded-lg overflow-hidden shadow-xl border border-outline-variant/20" id="plusMenu">
+<button class="w-full flex items-center gap-3 p-sm hover:bg-primary/10 hover:text-primary transition-colors text-sm" onclick="triggerUpload()">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+                                Upload File
+                            </button>
+<button class="w-full flex items-center gap-3 p-sm hover:bg-primary/10 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined text-[20px]">image</span>
+                                Generate Image
+                            </button>
+<button class="w-full flex items-center gap-3 p-sm hover:bg-primary/10 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined text-[20px]">code</span>
+                                Snippet
+                            </button>
+</div>
+</div>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-body-md placeholder:text-outline-variant resize-none py-2 max-h-40 chat-scroll" id="chatInput" oninput="this.style.height = '';this.style.height = this.scrollHeight + 'px'" placeholder="Enter command..." rows="1"></textarea>
+<div class="flex items-center gap-2 pb-1">
+<button class="p-2 rounded-lg text-outline-variant hover:text-primary transition-colors" id="micBtn" onclick="toggleVoiceMode()">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="p-2 rounded-lg text-outline-variant hover:text-error transition-colors" id="stopBtn" onclick="stopGeneration()">
+<span class="material-symbols-outlined">stop_circle</span>
+</button>
+<button class="bg-primary text-on-primary-container p-2 rounded-lg active:scale-90 transition-all" id="sendBtn" onclick="sendMessage()">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 px-1 border-t border-outline-variant/5">
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="hidden peer" id="webSearchToggle" type="checkbox">
+<div class="w-8 h-4 bg-surface-container-highest rounded-full relative peer-checked:bg-secondary-container transition-colors">
+<div class="absolute left-0.5 top-0.5 w-3 h-3 bg-on-surface-variant rounded-sm peer-checked:translate-x-4 peer-checked:bg-white transition-transform"></div>
+</div>
+<span class="text-[10px] uppercase font-bold text-outline-variant group-hover:text-on-surface transition-colors">Deep Search</span>
+</label>
+</div>
+<span class="text-[10px] text-outline-variant font-code-sm">Ghost-4o // Turbo-Mode</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Settings Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-lg" id="settingsModal">
+<div class="w-full max-w-4xl h-[600px] glass-panel rounded-2xl flex overflow-hidden">
+<!-- Modal Sidebar -->
+<div class="w-64 bg-surface-dim border-r border-outline-variant/10 p-md flex flex-col">
+<div class="flex items-center gap-3 mb-lg text-on-surface">
+<span class="material-symbols-outlined">tune</span>
+<h2 class="font-bold text-lg">Settings</h2>
+</div>
+<div class="flex-1 space-y-1">
+<button class="w-full text-left p-sm rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center" id="nav-section-activity" onclick="switchSettingsTab('section-activity')">
+<span class="material-symbols-outlined mr-3 text-[20px]">analytics</span>
+                        Activity
+                    </button>
+<button class="w-full text-left p-sm rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center" id="nav-section-profile" onclick="switchSettingsTab('section-profile')">
+<span class="material-symbols-outlined mr-3 text-[20px]">person</span>
+                        Profile
+                    </button>
+<button class="w-full text-left p-sm rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center" id="nav-section-theme" onclick="switchSettingsTab('section-theme')">
+<span class="material-symbols-outlined mr-3 text-[20px]">palette</span>
+                        Theme
+                    </button>
+<button class="w-full text-left p-sm rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center" id="nav-section-vault" onclick="switchSettingsTab('section-vault')">
+<span class="material-symbols-outlined mr-3 text-[20px]">lock</span>
+                        Vault
+                    </button>
+<button class="w-full text-left p-sm rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center" id="nav-section-general" onclick="switchSettingsTab('section-general')">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+                        General
+                    </button>
+</div>
+<button class="mt-auto p-sm text-sm text-outline-variant hover:text-on-surface transition-colors" onclick="closeSettings()">Close Command Center</button>
+</div>
+<!-- Modal Content -->
+<div class="flex-1 overflow-y-auto chat-scroll p-xl">
+<!-- Activity Section -->
+<div class="space-y-lg hidden" id="section-activity">
+<h3 class="text-2xl font-bold mb-md">Usage Analytics</h3>
+<div class="grid grid-cols-2 gap-md" id="dashboardStats">
+<div class="p-lg rounded-xl glass-border bg-white/5">
+<p class="text-outline-variant text-[11px] uppercase font-bold mb-xs">Tokens Processed</p>
+<p class="text-3xl font-black text-primary">1.2M</p>
+</div>
+<div class="p-lg rounded-xl glass-border bg-white/5">
+<p class="text-outline-variant text-[11px] uppercase font-bold mb-xs">Uptime</p>
+<p class="text-3xl font-black text-secondary">99.8%</p>
+</div>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface mb-sm">Saved Nodes</h4>
+<div class="space-y-2" id="dashboardSaved">
+<div class="p-sm glass-border rounded hover:bg-white/5 cursor-pointer text-sm">Deployment Script v2</div>
+<div class="p-sm glass-border rounded hover:bg-white/5 cursor-pointer text-sm">Meeting Summary Oct 12</div>
+</div>
+</div>
+<div>
+<h4 class="text-sm font-bold text-error mb-sm">Recycle Bin</h4>
+<div class="space-y-2 opacity-60" id="recycleBinList">
+<div class="p-sm border border-dashed border-error/30 rounded text-sm italic">Legacy Codebase Archive (Purging in 2d)</div>
+</div>
+</div>
+</div>
+<!-- Profile Section -->
+<div class="space-y-lg hidden" id="section-profile">
+<h3 class="text-2xl font-bold mb-md">User Identity</h3>
+<div class="space-y-md">
+<div>
+<label class="block text-[11px] font-bold uppercase text-outline-variant mb-xs">Display Name</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-md focus:ring-1 focus:ring-primary" id="profileName" type="text" value="Operator Zero">
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-outline-variant mb-xs">Profession</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-md focus:ring-1 focus:ring-primary" id="profileProfession" type="text" value="Fullstack Architect">
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-outline-variant mb-xs">Strategic Goal</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-lg p-md focus:ring-1 focus:ring-primary h-24" id="profileGoal">Scaling distributed micro-intelligence networks for decentralized compute applications.</textarea>
+</div>
+</div>
+</div>
+<!-- Theme Section -->
+<div class="space-y-lg hidden" id="section-theme">
+<h3 class="text-2xl font-bold mb-md">Aesthetics</h3>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-lg rounded-xl border-2 border-primary bg-primary/10 cursor-pointer">
+<p class="font-bold">Cyber Obsidian</p>
+<p class="text-[12px] opacity-70">Deep dark mode with neon accents</p>
+</div>
+<div class="p-lg rounded-xl glass-border hover:bg-white/5 cursor-pointer">
+<p class="font-bold">Ghost White</p>
+<p class="text-[12px] opacity-70">High-contrast, light-refracting interface</p>
+</div>
+</div>
+</div>
+<!-- Vault Section -->
+<div class="space-y-lg hidden" id="section-vault">
+<h3 class="text-2xl font-bold mb-md">Secure Vault</h3>
+<div class="space-y-md">
+<div class="space-y-2" id="vaultList">
+<div class="flex justify-between items-center p-md glass-border rounded-lg bg-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">database</span>
+<div>
+<p class="font-bold text-sm">AWS Production</p>
+<p class="text-[11px] text-outline-variant">User: admin_prime</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-[18px] text-outline-variant">visibility</button>
+</div>
+</div>
+<div class="pt-lg border-t border-outline-variant/10">
+<h4 class="text-[11px] font-bold uppercase text-outline-variant mb-sm">Add New Key</h4>
+<div class="grid grid-cols-1 gap-sm">
+<input class="bg-surface-container-high border-none rounded p-sm text-sm" id="vaultNewService" placeholder="Service Name" type="text">
+<div class="flex gap-sm">
+<input class="flex-1 bg-surface-container-high border-none rounded p-sm text-sm" id="vaultNewUser" placeholder="Username" type="text">
+<input class="flex-1 bg-surface-container-high border-none rounded p-sm text-sm" id="vaultNewPass" placeholder="Token / Pass" type="password">
+</div>
+<button class="bg-primary text-on-primary-container p-sm rounded font-bold text-sm uppercase tracking-widest mt-xs" onclick="saveVaultItem()">Inject Into Vault</button>
+</div>
+</div>
+</div>
+</div>
+<!-- General Section -->
+<div class="space-y-lg" id="section-general">
+<h3 class="text-2xl font-bold mb-md">System Configurations</h3>
+<div class="space-y-md" id="dynamic-skills-container">
+<div class="flex items-center justify-between p-md glass-border rounded-lg">
+<div>
+<p class="font-bold">Neural Overclocking</p>
+<p class="text-[12px] text-outline-variant">Prioritize speed over context depth</p>
+</div>
+<input checked="" class="w-10 h-5 rounded-full bg-surface-container-highest checked:bg-primary transition-all" type="checkbox">
+</div>
+<div class="flex items-center justify-between p-md glass-border rounded-lg">
+<div>
+<p class="font-bold">Auto-Correction Pulse</p>
+<p class="text-[12px] text-outline-variant">Real-time syntax validation</p>
+</div>
+<input class="w-10 h-5 rounded-full bg-surface-container-highest checked:bg-primary transition-all" type="checkbox">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-20 overflow-hidden">
+
+</div>
+<script>
+        // UI Navigation
+        function startNewChat() {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = `
+                <div class="flex flex-col gap-2 max-w-[85%]">
+                    <div class="glass-panel p-md rounded-lg border-l-2 border-primary">
+                        <p class="text-on-surface leading-relaxed">Ghost-4o terminal ready. Session reset complete. Waiting for user input.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('chatInput').value = '';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            const container = document.getElementById('messagesContainer');
+            
+            // Append User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex flex-col gap-2 max-w-[85%] self-end';
+            userMsg.innerHTML = `
+                <div class="p-md rounded-lg border-r-2 border-outline-variant/40 bg-surface-container-high/30">
+                    <p class="text-on-surface-variant leading-relaxed">${text}</p>
+                </div>
+            `;
+            container.appendChild(userMsg);
+            
+            input.value = '';
+            input.style.height = 'auto';
+            
+            // Show Typing
+            document.getElementById('typingIndicator').classList.remove('hidden');
+            
+            // Scroll
+            document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
+
+            // Fake Response
+            setTimeout(() => {
+                document.getElementById('typingIndicator').classList.add('hidden');
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'flex flex-col gap-2 max-w-[85%]';
+                aiMsg.innerHTML = `
+                    <div class="glass-panel p-md rounded-lg border-l-2 border-primary">
+                        <p class="text-on-surface leading-relaxed">Processing request: "${text.substring(0,20)}...". Analysis complete. I have updated the dashboard state to reflect these changes.</p>
+                    </div>
+                `;
+                container.appendChild(aiMsg);
+                document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
+            }, 1500);
+        }
+
+        function toggleVoiceMode() {
+            const btn = document.getElementById('micBtn');
+            btn.classList.toggle('text-primary');
+            btn.classList.toggle('neon-glow-purple');
+        }
+
+        function stopGeneration() {
+            document.getElementById('typingIndicator').classList.add('hidden');
+        }
+
+        function togglePlusMenu() {
+            document.getElementById('plusMenu').classList.toggle('hidden');
+        }
+
+        function triggerUpload() {
+            document.getElementById('attachmentPill').classList.remove('hidden');
+            togglePlusMenu();
+        }
+
+        // Settings Logic
+        function switchSettingsTab(tabId) {
+            document.getElementById('settingsModal').classList.remove('hidden');
+            
+            // Hide all sections
+            const sections = ['section-activity', 'section-profile', 'section-theme', 'section-vault', 'section-general'];
+            sections.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+                const nav = document.getElementById('nav-' + s);
+                if(nav) nav.classList.remove('active-tab-dot', 'bg-primary/10', 'text-primary');
+            });
+
+            // Show active section
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeNav = document.getElementById('nav-' + tabId);
+            if(activeNav) {
+                activeNav.classList.add('active-tab-dot', 'bg-primary/10', 'text-primary');
+            }
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveVaultItem() {
+            const service = document.getElementById('vaultNewService').value;
+            if(!service) return;
+            
+            const list = document.getElementById('vaultList');
+            const item = document.createElement('div');
+            item.className = 'flex justify-between items-center p-md glass-border rounded-lg bg-white/5 animate-pulse';
+            item.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary">security</span>
+                    <div>
+                        <p class="font-bold text-sm">${service}</p>
+                        <p class="text-[11px] text-outline-variant">User: ${document.getElementById('vaultNewUser').value}</p>
+                    </div>
+                </div>
+                <button class="material-symbols-outlined text-[18px] text-outline-variant">lock</button>
+            `;
+            list.appendChild(item);
+            
+            // Clear inputs
+            document.getElementById('vaultNewService').value = '';
+            document.getElementById('vaultNewUser').value = '';
+            document.getElementById('vaultNewPass').value = '';
+            
+            setTimeout(() => item.classList.remove('animate-pulse'), 1000);
+        }
+
+        // Close plus menu on click outside
+        window.onclick = function(event) {
+            if (!event.target.closest('#plusMenu') && !event.target.closest('button[onclick="togglePlusMenu()"]')) {
+                document.getElementById('plusMenu').classList.add('hidden');
+            }
+        }
+    </script>
+
+
+</body></html>

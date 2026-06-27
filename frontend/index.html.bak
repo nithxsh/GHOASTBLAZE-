@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostBlaze AI</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- First Time Setup Wizard -->
+    <div id="onboardingOverlay" class="onboarding-overlay" style="display: none;">
+        <div class="onboarding-card">
+            <!-- Step 1 -->
+            <div id="onboardingStep1" class="onboarding-step active">
+                <h2>Welcome to GhostBlaze</h2>
+                <p>To get started, what should I call you?</p>
+                <input type="text" id="obName" placeholder="Your name (e.g. Alex)" autocomplete="off">
+                <button onclick="nextOnboardingStep(2)">Continue</button>
+            </div>
+            
+            <!-- Step 2 -->
+            <div id="onboardingStep2" class="onboarding-step">
+                <h2>What is your profession?</h2>
+                <p>This helps me tailor my responses to your expertise.</p>
+                <input type="text" id="obProfession" placeholder="e.g. Student, Developer, Teacher" autocomplete="off">
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="nextOnboardingStep(1)" class="secondary-btn">Back</button>
+                    <button onclick="nextOnboardingStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="onboardingStep3" class="onboarding-step">
+                <h2>What's your main goal?</h2>
+                <p>Why did you install me? What do you want to achieve?</p>
+                <input type="text" id="obGoal" placeholder="e.g. Learn coding, Write stories, General help" autocomplete="off">
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="nextOnboardingStep(2)" class="secondary-btn">Back</button>
+                    <button onclick="finishOnboarding()">Start GhostBlaze</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <svg id="filters" style="display: none;" width="0" height="0">
+    </svg>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+            <div class="history-list" id="historyList">
+                <!-- History items will be injected here -->
+            </div>
+            
+            <div class="bottom-menu">
+                <button class="settings-btn" onclick="openSettingsView()">⚙ Settings</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content" style="position: relative; display: flex; flex-direction: column;">
+            
+
+            <!-- Chat View -->
+            <div id="chatView" style="display: flex; flex-direction: column; height: 100%; width: 100%; overflow: hidden; position: relative;">
+                
+                <!-- Top Nav Header -->
+                <div class="top-nav-container">
+                    <div class="top-nav-header">
+                        <div class="nav-cursor" id="navCursor"></div>
+                        <div class="nav-tab active" id="nav-chat" onclick="switchNav('chat')">💬 Chat</div>
+                        <div class="nav-tab" id="nav-browser" onclick="switchNav('browser')">🌐 Browser</div>
+                    </div>
+                </div>
+
+                <div class="chat-area" id="chatArea">
+                    <h1 class="greeting" id="greetingLabel" style="font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: -1px; color: #e5e7eb;">GhostBlaze</h1>
+                    <div class="messages-container" id="messagesContainer" style="display: none;">
+                        <!-- Messages will be appended here -->
+                        <!-- Simple Typing Indicator -->
+                        <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-container" id="inputContainer">
+                    <!-- Web Search Toggle (Restored) -->
+                    <div class="search-toggle-container" style="display: flex; align-items: center; gap: 6px; margin-right: 10px; color: #a0a0a0; font-size: 13px;">
+                        <input type="checkbox" id="webSearchToggle" style="cursor: pointer;">
+                        <label for="webSearchToggle" style="cursor: pointer; user-select: none;">Web</label>
+                    </div>
+                    
+                    <div id="attachmentPill" style="display: none; position: absolute; top: -35px; right: 20px; background: rgba(59, 130, 246, 0.2); border: 1px solid var(--accent-color); color: var(--text-color); padding: 4px 10px; border-radius: 12px; font-size: 12px; align-items: center; gap: 5px;">
+                        <span id="attachmentName">document.txt</span>
+                        <button onclick="removeAttachment()" style="background: none; border: none; color: #a0a0a0; cursor: pointer; padding: 0;">&times;</button>
+                    </div>
+                    
+                    <button class="plus-btn" onclick="togglePlusMenu(event)">+</button>
+                    <input type="text" id="chatInput" placeholder="Ask GhostBlaze..." onkeypress="handleEnter(event)" oninput="handleInput(event)">
+                    
+                    <div style="display: flex; align-items: center; gap: 8px; margin-right: 5px;">
+                        <button id="sendBtn" class="send-btn" onclick="handleSendClick()" style="display: none; background: var(--accent-color); color: #000; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; align-items: center; justify-content: center; padding-top: 2px;">↑</button>
+                        <button id="stopBtn" class="stop-btn" onclick="stopGeneration()" style="display: none; background: #ef4444; color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; align-items: center; justify-content: center; padding: 0;"><div style="width: 10px; height: 10px; background: white; border-radius: 2px;"></div></button>
+                        
+                        <button id="micBtn" class="mic-btn" onclick="toggleVoiceMode()">🎙</button>
+                        
+                        <!-- AI Mode Button + Dropdown (position:relative so menu anchors here) -->
+                        <div style="position: relative;">
+                            <div id="aiModeBtn" onclick="toggleAiModeMenu(event)" style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #d1d5db; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s; user-select: none;">
+                                <span style="font-size: 14px;">✨</span> <span id="aiModeLabel">Fast</span> <span style="font-size:10px; opacity:0.6;">▲</span>
+                            </div>
+                            <!-- AI Mode Menu - anchored above the button -->
+                            <div id="aiModeMenu" class="popup-menu" style="bottom: calc(100% + 8px); right: 0; left: auto; width: 160px; z-index: 999;">
+                                <button onclick="setAiMode('fast')">⚡ Fast</button>
+                                <button onclick="setAiMode('pro')">🧠 Pro</button>
+                                <button onclick="setAiMode('vision')">👁️ Vision</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+               
+        </div><!-- end .main-content -->
+    </div><!-- end .app-container -->
+
+    <!-- ═══════════════ SETTINGS MODAL OVERLAY ═══════════════ -->
+    <div id="settingsModal" class="settings-overlay" onclick="handleSettingsOverlayClick(event)">
+        <div class="settings-card" onclick="event.stopPropagation()">
+
+            <!-- Left nav rail -->
+            <nav class="settings-nav">
+                <div class="settings-nav-header">
+                    <div class="settings-nav-logo">⚙</div>
+                    <span>Settings</span>
+                </div>
+                <button class="settings-nav-item active" id="tab-btn-activity" onclick="switchSettingsTab('activity')">
+                    <span class="sni-icon">⏱️</span> Activity
+                </button>
+                <button class="settings-nav-item" id="tab-btn-profile" onclick="switchSettingsTab('profile')">
+                    <span class="sni-icon">👤</span> Profile
+                </button>
+                <button class="settings-nav-item" id="tab-btn-theme" onclick="switchSettingsTab('theme')">
+                    <span class="sni-icon">🎨</span> Theme
+                </button>
+                <button class="settings-nav-item" id="tab-btn-vault" onclick="switchSettingsTab('vault')">
+                    <span class="sni-icon">🔐</span> Vault
+                </button>
+                <button class="settings-nav-item" id="tab-btn-privacy" onclick="switchSettingsTab('privacy')">
+                    <span class="sni-icon">🔒</span> Privacy
+                </button>
+                <button class="settings-nav-item" id="tab-btn-general" onclick="switchSettingsTab('general')">
+                    <span class="sni-icon">🛠️</span> General
+                </button>
+                <div class="settings-nav-footer">
+                    <button class="settings-close-btn" onclick="closeSettingsView()">✕ Close</button>
+                </div>
+            </nav>
+
+            <!-- Right content body -->
+            <div class="settings-body">
+
+                <!-- ── Activity ── -->
+                <div class="settings-pane active" id="section-activity">
+                    <h2 class="pane-title">Activity Dashboard</h2>
+                    <div class="stat-cards">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTotalMessages">0</div>
+                            <div class="stat-label">Total Messages</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statHoursSaved">0</div>
+                            <div class="stat-label">Hours Saved</div>
+                        </div>
+                    </div>
+
+                    <h4 class="sub-title">⭐ Favorited Messages</h4>
+                    <div id="favoritesList" class="favorites-list"></div>
+
+                    <h4 class="sub-title">🖼 Uploaded Images Gallery</h4>
+                    <div id="galleryList" class="gallery-grid"></div>
+
+                    <div class="recycle-bin-box">
+                        <div class="recycle-bin-header">
+                            <h4>🗑 Recycle Bin <span style="font-weight:400;font-size:13px;color:#9ca3af;">(30 days)</span></h4>
+                            <button class="danger-btn" onclick="emptyRecycleBin()">Empty Bin</button>
+                        </div>
+                        <div id="recycleBinList" class="recycle-bin-list"></div>
+                    </div>
+                </div>
+
+                <!-- ── Profile ── -->
+                <div class="settings-pane" id="section-profile">
+                    <h2 class="pane-title">AI Personalization Profile</h2>
+                    <p class="pane-desc">GhostBlaze tailors responses based on your profile information.</p>
+                    <div class="setting-group">
+                        <label>Name</label>
+                        <input type="text" id="profileName" class="modern-input" readonly>
+                    </div>
+                    <div class="setting-group">
+                        <label>Profession</label>
+                        <input type="text" id="profileProfession" class="modern-input" readonly>
+                    </div>
+                    <div class="setting-group">
+                        <label>Goal</label>
+                        <input type="text" id="profileGoal" class="modern-input" readonly>
+                    </div>
+                    <button class="accent-btn" onclick="retryOnboarding()">✏️ Edit Profile</button>
+                </div>
+
+                <!-- ── Theme ── -->
+                <div class="settings-pane" id="section-theme">
+                    <h2 class="pane-title">Theme &amp; Appearance</h2>
+                    <div class="setting-group">
+                        <label>Accent Color</label>
+                        <div class="color-swatches">
+                            <div class="color-swatch active" style="background:#3b82f6;" title="Blue"></div>
+                            <div class="color-swatch" style="background:#10b981;" title="Emerald"></div>
+                            <div class="color-swatch" style="background:#8b5cf6;" title="Violet"></div>
+                            <div class="color-swatch" style="background:#ef4444;" title="Red"></div>
+                            <div class="color-swatch" style="background:#f59e0b;" title="Amber"></div>
+                            <div class="color-swatch" style="background:#ec4899;" title="Pink"></div>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Font Size</label>
+                        <input type="range" min="12" max="24" value="16" class="modern-slider">
+                        <div class="range-labels"><span>Small</span><span>Large</span></div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Chat Bubble Style</label>
+                        <select id="bubbleStyleSelect" class="modern-select" onchange="changeBubbleStyle()">
+                            <option value="classic">Classic (Bubbles)</option>
+                            <option value="minimal">Minimalist (Text Only)</option>
+                            <option value="hacker">Hacker (Neon Terminal)</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label style="margin-bottom:0;">Dark Mode</label>
+                        <label class="switch"><input type="checkbox" id="darkModeToggle" checked><span class="slider round"></span></label>
+                    </div>
+                </div>
+
+                <!-- ── Vault ── -->
+                <div class="settings-pane" id="section-vault">
+                    <h2 class="pane-title">Password Vault &amp; Integrations</h2>
+                    <p class="pane-desc">Connect external services so GhostBlaze can automate them securely.</p>
+                    <div id="vaultList" class="vault-grid"></div>
+                    <div class="vault-add-box">
+                        <h4 style="margin:0 0 15px;">Add New Integration</h4>
+                        <div class="vault-add-row">
+                            <input type="text" id="vaultNewService" placeholder="Service (e.g. ARMS)" class="modern-input">
+                            <input type="text" id="vaultNewUser" placeholder="Username" class="modern-input">
+                        </div>
+                        <input type="password" id="vaultNewPass" placeholder="Password" class="modern-input" style="margin-bottom:12px;">
+                        <button class="accent-btn" style="width:100%;" onclick="saveVaultItem()">🔒 Save to Local Vault</button>
+                    </div>
+                </div>
+
+                <!-- ── Privacy ── -->
+                <div class="settings-pane" id="section-privacy">
+                    <h2 class="pane-title">Privacy &amp; Security</h2>
+                    <p class="pane-desc">Control how GhostBlaze handles your data and network access.</p>
+                    <div class="privacy-card">
+                        <div class="setting-row">
+                            <div>
+                                <div class="row-title">Local-Only Lock</div>
+                                <div class="row-desc">Disables all network requests — 100% air-gapped mode.</div>
+                            </div>
+                            <label class="switch"><input type="checkbox"><span class="slider round"></span></label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="row-title">Safe Mode</div>
+                                <div class="row-desc">Prevents AI from modifying files or running scripts.</div>
+                            </div>
+                            <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="row-title">Auto-Nuke History</div>
+                                <div class="row-desc">Delete all chat history on app close.</div>
+                            </div>
+                            <label class="switch"><input type="checkbox"><span class="slider round"></span></label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="row-title">NSFW / Profanity Filter</div>
+                                <div class="row-desc">Block explicit language and inappropriate content.</div>
+                            </div>
+                            <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── General ── -->
+                <div class="settings-pane" id="section-general">
+                    <h2 class="pane-title">General Settings</h2>
+                    <div class="setting-group">
+                        <label>AI Personality (System Prompt)</label>
+                        <textarea class="modern-textarea" rows="4" placeholder="e.g. Act like Jarvis and keep responses concise..."></textarea>
+                    </div>
+                    <div class="setting-group">
+                        <label>Voice Model</label>
+                        <select class="modern-select">
+                            <option>Jarvis (UK English Male)</option>
+                            <option>Default System Voice</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Scanner Hotkey</label>
+                        <input type="text" class="modern-input" value="Shift+X">
+                    </div>
+                    <div class="skill-header">
+                        <h4>🧩 Markdown Skills</h4>
+                        <button class="accent-btn" onclick="openCreateSkillModal()">+ Create Skill</button>
+                    </div>
+                    <p class="pane-desc" style="margin-bottom:15px;">Enable or disable dynamically loaded Python skills.</p>
+                    <div class="setting-group" id="dynamic-skills-container">
+                        <div style="text-align:center;color:#9ca3af;">Loading skills...</div>
+                    </div>
+                </div>
+
+            </div><!-- end .settings-body -->
+        </div><!-- end .settings-card -->
+    </div><!-- end #settingsModal -->
+
+        <!-- Plus Menu Popup -->
+        <div class="popup-menu" id="plusMenu">
+            <button onclick="triggerUpload('image')">Upload Image</button>
+            <button onclick="triggerUpload('document')">Upload Document</button>
+        </div>
+        
+        <!-- History Options Popup -->
+        <div class="popup-menu" id="historyOptionsMenu" style="min-width: 120px; padding: 5px;">
+            <button onclick="historyAction('pin')">📌 Pin</button>
+            <button onclick="historyAction('merge')">🔗 Merge</button>
+            <button onclick="historyAction('delete')" style="color: #ef4444;">🗑 Delete</button>
+        </div>
+
+        <!-- Message Options Popup -->
+        <div class="popup-menu" id="messageOptionsMenu" style="min-width: 150px; padding: 5px;">
+            <button onclick="messageAction('read_aloud')">🔊 Read Aloud</button>
+            <button onclick="messageAction('export')">💾 Export (.md)</button>
+            <button onclick="messageAction('view_raw')">📝 View Raw</button>
+            <button onclick="messageAction('favorite')">⭐ Favorite</button>
+            <button onclick="messageAction('report')" style="color: #ef4444;">🚩 Report Issue</button>
+        </div>
+
+        <!-- Voice Mode Overlay -->
+        <div id="voiceModeOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; color: white;">
+            <h1 style="font-size: 32px; font-weight: 300; margin-bottom: 50px; color: var(--text-color);">Listening...</h1>
+            
+            <div class="waveform-container">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            
+            <button onclick="toggleVoiceMode()" style="margin-top: 80px; background: #ef4444; color: white; border: none; width: 60px; height: 60px; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);">
+                📞
+            </button>
+        </div>
+        <div id="downloadOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; flex-direction: column; align-items: center; justify-content: center; color: white;">
+            <div class="spinner" style="margin-bottom: 20px;"></div>
+            <h2 id="downloadStatusText" class="animated-text" style="font-weight: 300; margin-bottom: 20px; text-align: center; line-height: 1.5; padding: 0 20px;">Checking Engine...</h2>
+            <div style="width: 50%; max-width: 400px; background: #333; height: 12px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);">
+                <div id="downloadProgressBar" class="progress-bar-animated" style="width: 0%; height: 100%; background-color: #3b82f6; transition: width 0.2s;"></div>
+            </div>
+            <p id="downloadPercentText" style="margin-top: 10px; font-size: 14px; opacity: 0.8; font-weight: bold;">0%</p>
+        </div>
+    </div>
+    
+    <!-- Create Skill Modal -->
+    <div id="createSkillModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: var(--bg-color); width: 600px; max-width: 90%; border-radius: 12px; padding: 25px; border: 1px solid var(--border-color); display: flex; flex-direction: column;">
+            <h3 style="margin-top: 0; color: var(--text-color);">Create New Markdown Skill</h3>
+            <label style="color: var(--text-color); margin-bottom: 5px;">Skill File Name (e.g., custom_search)</label>
+            <input type="text" id="newSkillName" placeholder="my_new_tool" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); margin-bottom: 15px;">
+            <label style="color: var(--text-color); margin-bottom: 5px;">Python Code (must inherit from GhostTool)</label>
+            <textarea id="newSkillCode" rows="15" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-family: monospace; resize: vertical; margin-bottom: 20px;">from llm.tools import GhostTool
+
+class MyCustomTool(GhostTool):
+    name = "my_custom_tool"
+    description = "Description of what this tool does."
+    
+    def execute(self, arg: str) -> str:
+        # Implement your logic here
+        return f"Executed with arg: {arg}"</textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button onclick="closeCreateSkillModal()" style="padding: 8px 16px; background: transparent; color: var(--text-color); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer;">Cancel</button>
+                <button onclick="saveNewSkill()" style="padding: 8px 16px; background: var(--accent-color); color: white; border: none; border-radius: 8px; cursor: pointer;">Save Skill</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js?v=4"></script>
+</body>
+</html>

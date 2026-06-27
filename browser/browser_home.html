@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostBlaze Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        :root {
+            --bg-color: #0b121f;
+            --text-color: #e3e8f8;
+            --text-secondary: #90a0c7;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --input-bg: rgba(20, 27, 44, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(11, 18, 31, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        body.light-mode {
+            --bg-color: #f0f4f9;
+            --text-color: #1f1f1f;
+            --text-secondary: #5f6368;
+            --primary: #1a73e8;
+            --primary-glow: rgba(26, 115, 232, 0.2);
+            --input-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle grid background overlay for rich aesthetics */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center;
+            mask-image: radial-gradient(circle, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%);
+            pointer-events: none;
+        }
+
+        body.light-mode::before {
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 680px;
+            padding: 20px;
+            z-index: 10;
+            animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+
+        .logo {
+            font-family: 'Geist', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--primary) 0%, #b4c5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        body.light-mode .logo {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-subtitle {
+            font-family: 'Geist', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0.8;
+        }
+
+        .search-form {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 9999px; /* Google capsule style */
+            padding: 5px 8px 5px 20px;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .search-container:focus-within, .search-container:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px var(--primary-glow), var(--glass-shadow);
+        }
+
+        .search-icon {
+            color: var(--text-secondary);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+            margin-right: 8px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 10px 8px;
+            font-size: 16px;
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            border: none;
+            color: #ffffff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.95;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .search-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .shortcuts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 580px;
+            margin-top: 10px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            background: var(--input-bg);
+            padding: 16px 10px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .shortcut-item:hover {
+            color: var(--text-color);
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px var(--primary-glow);
+            background: var(--glass-bg);
+        }
+
+        .shortcut-icon {
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s;
+        }
+
+        body.light-mode .shortcut-icon {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .shortcut-item:hover .shortcut-icon {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .shortcut-name {
+            font-family: 'Geist', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo">GHOSTBLAZE</div>
+            <div class="logo-subtitle">Web Browser</div>
+        </div>
+        
+        <!-- Search Bar -->
+        <form class="search-form" id="searchForm">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search with DuckDuckGo or enter URL..." autocomplete="off" autofocus>
+                <button type="submit" class="search-btn">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </form>
+
+        <!-- Shortcuts -->
+        <div class="shortcuts">
+            <a href="https://google.com" class="shortcut-item">
+                <span class="shortcut-icon">G</span>
+                <span class="shortcut-name">Google</span>
+            </a>
+            <a href="https://github.com" class="shortcut-item">
+                <span class="shortcut-icon">H</span>
+                <span class="shortcut-name">GitHub</span>
+            </a>
+            <a href="https://youtube.com" class="shortcut-item">
+                <span class="shortcut-icon">Y</span>
+                <span class="shortcut-name">YouTube</span>
+            </a>
+            <a href="https://reddit.com" class="shortcut-item">
+                <span class="shortcut-icon">R</span>
+                <span class="shortcut-name">Reddit</span>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Form search/navigation logic
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                // If it looks like a URL, go directly, else search
+                if (query.match(/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/)) {
+                    let url = query;
+                    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                        url = 'https://' + url;
+                    }
+                    window.location.href = url;
+                } else {
+                    window.location.href = "https://duckduckgo.com/?q=" + encodeURIComponent(query);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
